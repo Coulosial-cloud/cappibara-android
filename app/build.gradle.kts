@@ -11,8 +11,8 @@ android {
         applicationId = "com.msb.browser"
         minSdk = 24
         targetSdk = 34
-        versionCode = 6
-        versionName = "1.3.2"
+        versionCode = 7
+        versionName = "1.4.0"
         setProperty("archivesBaseName", "CappibaraBrowser")
     }
 
