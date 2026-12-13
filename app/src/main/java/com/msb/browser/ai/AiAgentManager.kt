@@ -24,6 +24,11 @@ class AiAgentManager(private val context: Context) {
     private val prefs = context.getSharedPreferences("coulosial_ai_agent", Context.MODE_PRIVATE)
     private val mainHandler = Handler(Looper.getMainLooper())
     private val endpointUrl = "https://ai.coulosial.xyz/v1/chat/completions"
+    private val sessionHistory = mutableListOf<JSONObject>()
+
+    fun clearHistory() {
+        synchronized(sessionHistory) { sessionHistory.clear() }
+    }
 
     fun getApiKey(): String = prefs.getString("api_key", "")?.trim().orEmpty()
     fun setApiKey(key: String) {
@@ -62,13 +67,16 @@ class AiAgentManager(private val context: Context) {
                                     "Jangan pernah mem-bypass CAPTCHA atau pembayaran otomatis."
                             )
                     )
+                    synchronized(sessionHistory) {
+                        for (m in sessionHistory.takeLast(12)) put(m)
+                    }
                     put(JSONObject().put("role", "user").put("content", userPrompt))
                 }
 
                 val tools = buildBrowserToolsSchema()
                 var finalAnswer = ""
 
-                for (step in 1..6) {
+                for (step in 1..8) {
                     mainHandler.post { onStatus("AI sedang berpikir (langkah $step)...") }
                     val responseJson = callChatCompletions(apiKey, getModel(), messages, tools)
                     val choices = responseJson.optJSONArray("choices")
@@ -109,6 +117,11 @@ class AiAgentManager(private val context: Context) {
 
                 if (finalAnswer.isBlank()) {
                     finalAnswer = "Tugas selesai dijalankan."
+                }
+                synchronized(sessionHistory) {
+                    sessionHistory.add(JSONObject().put("role", "user").put("content", userPrompt))
+                    sessionHistory.add(JSONObject().put("role", "assistant").put("content", finalAnswer))
+                    while (sessionHistory.size > 20) sessionHistory.removeAt(0)
                 }
                 mainHandler.post { onComplete(finalAnswer) }
             } catch (e: Exception) {

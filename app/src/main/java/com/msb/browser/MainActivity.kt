@@ -1566,82 +1566,270 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showAiAgentDialog() {
-        val pad = (16 * resources.displayMetrics.density).toInt()
-        val root = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(pad, pad, pad, pad)
+        val d = resources.displayMetrics.density
+        fun dp(v: Int) = (v * d).toInt()
+        fun roundedBg(fillHex: String, radiusDp: Int, strokeHex: String? = null): android.graphics.drawable.GradientDrawable {
+            return android.graphics.drawable.GradientDrawable().apply {
+                setColor(android.graphics.Color.parseColor(fillHex))
+                cornerRadius = dp(radiusDp).toFloat()
+                if (strokeHex != null) setStroke(dp(1), android.graphics.Color.parseColor(strokeHex))
+            }
         }
 
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            background = roundedBg("#0D1117", 18, "#262C36")
+            setPadding(dp(14), dp(12), dp(14), dp(12))
+        }
+
+        // Header (Nanobrowser-style)
+        val header = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = android.view.Gravity.CENTER_VERTICAL
+            setPadding(0, 0, 0, dp(10))
+        }
+        val tvTitle = TextView(this).apply {
+            text = "Coulosial AI Agent"
+            setTextColor(android.graphics.Color.parseColor("#F8FAFC"))
+            textSize = 15f
+            setTypeface(null, android.graphics.Typeface.BOLD)
+            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+        }
+        val tvStatus = TextView(this).apply {
+            text = "Siap"
+            setTextColor(android.graphics.Color.parseColor("#10B981"))
+            textSize = 11f
+            setTypeface(null, android.graphics.Typeface.BOLD)
+            background = roundedBg("#102A22", 99)
+            setPadding(dp(8), dp(3), dp(8), dp(3))
+        }
+        val btnSetupToggle = TextView(this).apply {
+            text = "Setup"
+            setTextColor(android.graphics.Color.parseColor("#CBD5E1"))
+            textSize = 11.5f
+            setTypeface(null, android.graphics.Typeface.BOLD)
+            background = roundedBg("#1B2230", 8, "#30363D")
+            setPadding(dp(9), dp(5), dp(9), dp(5))
+            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
+                marginStart = dp(6)
+            }
+        }
+        val btnReset = TextView(this).apply {
+            text = "Baru"
+            setTextColor(android.graphics.Color.parseColor("#CBD5E1"))
+            textSize = 11.5f
+            setTypeface(null, android.graphics.Typeface.BOLD)
+            background = roundedBg("#1B2230", 8, "#30363D")
+            setPadding(dp(9), dp(5), dp(9), dp(5))
+            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
+                marginStart = dp(6)
+            }
+        }
+        header.addView(tvTitle)
+        header.addView(tvStatus)
+        header.addView(btnSetupToggle)
+        header.addView(btnReset)
+        root.addView(header)
+
+        // Collapsible Setup Panel (API Key empty by default)
+        val setupBox = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            background = roundedBg("#161B22", 12, "#30363D")
+            setPadding(dp(10), dp(10), dp(10), dp(10))
+            visibility = if (aiAgent.getApiKey().isBlank()) View.VISIBLE else View.GONE
+            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
+                bottomMargin = dp(10)
+            }
+        }
         val etApiKey = EditText(this).apply {
             hint = "API Key Coulosial (sk-coulosial-...)"
+            setTextColor(android.graphics.Color.parseColor("#F8FAFC"))
+            setHintTextColor(android.graphics.Color.parseColor("#64748B"))
+            textSize = 12.5f
+            background = roundedBg("#0D1117", 8, "#30363D")
+            setPadding(dp(10), dp(8), dp(10), dp(8))
             inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
             setText(aiAgent.getApiKey())
         }
         val etModel = EditText(this).apply {
             hint = "Model AI (default: coulosial-fusion)"
+            setTextColor(android.graphics.Color.parseColor("#F8FAFC"))
+            setHintTextColor(android.graphics.Color.parseColor("#64748B"))
+            textSize = 12.5f
+            background = roundedBg("#0D1117", 8, "#30363D")
+            setPadding(dp(10), dp(8), dp(10), dp(8))
             setText(aiAgent.getModel())
+            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
+                topMargin = dp(6)
+            }
         }
-        val etPrompt = EditText(this).apply {
-            hint = "Perintah AI (mis: ringkas halaman ini, klik tombol login, buka google.com...)"
-            minLines = 2
+        val btnSaveKey = TextView(this).apply {
+            text = "Simpan Pengaturan"
+            gravity = android.view.Gravity.CENTER
+            setTextColor(android.graphics.Color.WHITE)
+            textSize = 12f
+            setTypeface(null, android.graphics.Typeface.BOLD)
+            background = roundedBg("#E11D48", 8)
+            setPadding(dp(10), dp(8), dp(10), dp(8))
+            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
+                topMargin = dp(8)
+            }
         }
-        val tvOutput = TextView(this).apply {
-            text = "Masukkan API Key Coulosial Anda sendiri, lalu ketik perintah untuk mengontrol tab browser aktif."
-            textSize = 13f
-            setPadding(0, pad / 2, 0, pad / 2)
+        setupBox.addView(etApiKey)
+        setupBox.addView(etModel)
+        setupBox.addView(btnSaveKey)
+        root.addView(setupBox)
+
+        // Chat Stream
+        val chatList = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(0, dp(4), 0, dp(4))
         }
         val scroll = android.widget.ScrollView(this).apply {
-            addView(tvOutput)
-            layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                (180 * resources.displayMetrics.density).toInt()
+            addView(chatList)
+            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(240))
+        }
+        fun addBubble(isUser: Boolean, textStr: String): TextView {
+            val tv = TextView(this).apply {
+                text = textStr
+                textSize = 13f
+                setTextColor(android.graphics.Color.parseColor(if (isUser) "#FFFFFF" else "#E2E8F0"))
+                background = roundedBg(if (isUser) "#E11D48" else "#161B22", 12, if (isUser) null else "#30363D")
+                setPadding(dp(11), dp(8), dp(11), dp(8))
+                layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
+                    gravity = if (isUser) android.view.Gravity.END else android.view.Gravity.START
+                    bottomMargin = dp(8)
+                    if (isUser) marginStart = dp(40) else marginEnd = dp(24)
+                }
+            }
+            chatList.addView(tv)
+            scroll.post { scroll.fullScroll(View.FOCUS_DOWN) }
+            return tv
+        }
+        addBubble(false, "Halo! Saya bisa membaca halaman, klik tombol, isi form, atau scroll di tab aktif. Masukkan API Key di Setup lalu ketik perintah Anda.")
+        root.addView(scroll)
+
+        // Quick Action Chips
+        val chipsScroll = android.widget.HorizontalScrollView(this).apply {
+            isHorizontalScrollBarEnabled = false
+            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
+                topMargin = dp(6)
+                bottomMargin = dp(8)
+            }
+        }
+        val chipsRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        val etPrompt = EditText(this).apply {
+            hint = "Ketik perintah untuk AI Agent..."
+            setTextColor(android.graphics.Color.parseColor("#F8FAFC"))
+            setHintTextColor(android.graphics.Color.parseColor("#64748B"))
+            textSize = 13f
+            background = roundedBg("#161B22", 12, "#30363D")
+            setPadding(dp(12), dp(9), dp(12), dp(9))
+            maxLines = 3
+            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+        }
+        val btnSend = TextView(this).apply {
+            text = "Kirim"
+            gravity = android.view.Gravity.CENTER
+            setTextColor(android.graphics.Color.WHITE)
+            textSize = 12.5f
+            setTypeface(null, android.graphics.Typeface.BOLD)
+            background = roundedBg("#E11D48", 12)
+            setPadding(dp(14), dp(10), dp(14), dp(10))
+            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
+                marginStart = dp(8)
+            }
+        }
+
+        fun sendAgent(promptText: String) {
+            val clean = promptText.trim()
+            if (clean.isEmpty()) return
+            aiAgent.setApiKey(etApiKey.text.toString())
+            aiAgent.setModel(etModel.text.toString())
+            addBubble(true, clean)
+            etPrompt.setText("")
+            val aiBubble = addBubble(false, "Menghubungi Coulosial AI...")
+            tvStatus.text = "Bekerja..."
+            tvStatus.setTextColor(android.graphics.Color.parseColor("#F59E0B"))
+            btnSend.isEnabled = false
+            aiAgent.runAgentPrompt(
+                userPrompt = clean,
+                webViewProvider = { activeWebView() },
+                onStatus = { st ->
+                    aiBubble.text = st
+                    scroll.post { scroll.fullScroll(View.FOCUS_DOWN) }
+                },
+                onComplete = { ans ->
+                    aiBubble.text = ans
+                    tvStatus.text = "Siap"
+                    tvStatus.setTextColor(android.graphics.Color.parseColor("#10B981"))
+                    btnSend.isEnabled = true
+                    scroll.post { scroll.fullScroll(View.FOCUS_DOWN) }
+                },
+                onError = { err ->
+                    aiBubble.text = err
+                    tvStatus.text = "Error"
+                    tvStatus.setTextColor(android.graphics.Color.parseColor("#EF4444"))
+                    btnSend.isEnabled = true
+                    scroll.post { scroll.fullScroll(View.FOCUS_DOWN) }
+                }
             )
         }
 
-        root.addView(etApiKey)
-        root.addView(etModel)
-        root.addView(etPrompt)
-        root.addView(scroll)
+        val quickChips = listOf(
+            "Ringkas Halaman" to "Baca halaman ini dengan read_page lalu ringkas isinya secara singkat.",
+            "Cek Tombol" to "Baca halaman ini dan sebutkan tombol atau form penting yang tersedia.",
+            "Scroll Bawah" to "Scroll halaman ini ke bawah."
+        )
+        for ((lbl, prm) in quickChips) {
+            val chip = TextView(this).apply {
+                text = lbl
+                setTextColor(android.graphics.Color.parseColor("#CBD5E1"))
+                textSize = 11.5f
+                setTypeface(null, android.graphics.Typeface.BOLD)
+                background = roundedBg("#161B22", 99, "#30363D")
+                setPadding(dp(11), dp(6), dp(11), dp(6))
+                layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
+                    marginEnd = dp(6)
+                }
+                setOnClickListener { sendAgent(prm) }
+            }
+            chipsRow.addView(chip)
+        }
+        chipsScroll.addView(chipsRow)
+        root.addView(chipsScroll)
+
+        // Composer Row
+        val composer = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = android.view.Gravity.CENTER_VERTICAL
+        }
+        composer.addView(etPrompt)
+        composer.addView(btnSend)
+        root.addView(composer)
+
+        btnSetupToggle.setOnClickListener {
+            setupBox.visibility = if (setupBox.visibility == View.VISIBLE) View.GONE else View.VISIBLE
+        }
+        btnSaveKey.setOnClickListener {
+            aiAgent.setApiKey(etApiKey.text.toString())
+            aiAgent.setModel(etModel.text.toString())
+            setupBox.visibility = View.GONE
+            toast("Pengaturan AI Agent disimpan!")
+        }
+        btnReset.setOnClickListener {
+            aiAgent.clearHistory()
+            chatList.removeAllViews()
+            addBubble(false, "Percakapan baru dimulai. Silakan ketik perintah Anda.")
+        }
+        btnSend.setOnClickListener { sendAgent(etPrompt.text.toString()) }
 
         val dlg = AlertDialog.Builder(this)
-            .setTitle("Coulosial AI Browser Agent")
             .setView(root)
-            .setPositiveButton("Kirim", null)
-            .setNeutralButton("Simpan Key", null)
-            .setNegativeButton("Tutup", null)
             .create()
-
-        dlg.setOnShowListener {
-            dlg.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
-                aiAgent.setApiKey(etApiKey.text.toString())
-                aiAgent.setModel(etModel.text.toString())
-                toast("Pengaturan AI Agent disimpan!")
-            }
-            val btnSend = dlg.getButton(AlertDialog.BUTTON_POSITIVE)
-            btnSend.setOnClickListener {
-                val prompt = etPrompt.text.toString().trim()
-                if (prompt.isEmpty()) {
-                    toast("Ketik perintah dulu.")
-                    return@setOnClickListener
-                }
-                aiAgent.setApiKey(etApiKey.text.toString())
-                aiAgent.setModel(etModel.text.toString())
-                btnSend.isEnabled = false
-                tvOutput.text = "Menghubungi Coulosial AI..."
-                aiAgent.runAgentPrompt(
-                    userPrompt = prompt,
-                    webViewProvider = { activeWebView() },
-                    onStatus = { st -> tvOutput.text = st },
-                    onComplete = { ans ->
-                        tvOutput.text = ans
-                        btnSend.isEnabled = true
-                    },
-                    onError = { err ->
-                        tvOutput.text = err
-                        btnSend.isEnabled = true
-                    }
-                )
-            }
+        dlg.window?.apply {
+            setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT))
+            setGravity(android.view.Gravity.BOTTOM)
         }
         dlg.show()
     }
