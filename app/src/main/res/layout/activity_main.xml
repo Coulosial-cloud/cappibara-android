@@ -48,128 +48,67 @@
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- 2. MAIN TOOLBAR (#121418) -->
+            <!-- 2. CLEAN TOP ADDRESS BAR (#121418) -->
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="46dp"
+                android:layout_height="52dp"
                 android:background="#121418"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingHorizontal="6dp">
-
-                <TextView
-                    android:id="@+id/btnSidebar"
-                    android:layout_width="28dp"
-                    android:layout_height="30dp"
-                    android:gravity="center"
-                    android:text="◫"
-                    android:textColor="#F3F4F6"
-                    android:textSize="15sp" />
-
-                <TextView
-                    android:id="@+id/btnBack"
-                    android:layout_width="26dp"
-                    android:layout_height="30dp"
-                    android:gravity="center"
-                    android:text="‹"
-                    android:textColor="#9CA3AF"
-                    android:textSize="18sp" />
-
-                <TextView
-                    android:id="@+id/btnForward"
-                    android:layout_width="26dp"
-                    android:layout_height="30dp"
-                    android:gravity="center"
-                    android:text="›"
-                    android:textColor="#9CA3AF"
-                    android:textSize="18sp" />
-
-                <TextView
-                    android:id="@+id/btnReload"
-                    android:layout_width="26dp"
-                    android:layout_height="30dp"
-                    android:gravity="center"
-                    android:text="↻"
-                    android:textColor="#9CA3AF"
-                    android:textSize="15sp" />
-
-                <TextView
-                    android:id="@+id/btnHome"
-                    android:layout_width="26dp"
-                    android:layout_height="30dp"
-                    android:gravity="center"
-                    android:text="⌂"
-                    android:textColor="#9CA3AF"
-                    android:textSize="15sp" />
+                android:paddingHorizontal="10dp">
 
                 <EditText
                     android:id="@+id/etUrl"
                     android:layout_width="0dp"
-                    android:layout_height="32dp"
-                    android:layout_marginHorizontal="4dp"
+                    android:layout_height="38dp"
+                    android:layout_marginEnd="8dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_pill_input"
                     android:hint="Cari atau masukkan URL..."
                     android:imeOptions="actionGo"
                     android:inputType="textUri"
                     android:maxLines="1"
-                    android:paddingHorizontal="10dp"
+                    android:paddingHorizontal="14dp"
                     android:singleLine="true"
                     android:textColor="#F3F4F6"
                     android:textColorHint="#6B7280"
-                    android:textSize="12sp" />
+                    android:textSize="13sp" />
 
-                <TextView
-                    android:id="@+id/btnAiAgent"
-                    android:layout_width="wrap_content"
-                    android:layout_height="26dp"
-                    android:layout_marginEnd="3dp"
+                <ImageView
+                    android:id="@+id/btnReload"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_marginEnd="6dp"
                     android:background="@drawable/bg_pill_input"
-                    android:gravity="center"
-                    android:paddingHorizontal="7dp"
-                    android:text="AI"
-                    android:textColor="#F43F5E"
-                    android:textSize="9.5sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/btnToggleMacroBar"
-                    android:layout_width="wrap_content"
-                    android:layout_height="26dp"
-                    android:layout_marginEnd="3dp"
-                    android:background="@drawable/bg_pill_input"
-                    android:gravity="center"
-                    android:paddingHorizontal="7dp"
-                    android:text="MCR"
-                    android:textColor="#E5954A"
-                    android:textSize="9.5sp"
-                    android:textStyle="bold" />
+                    android:contentDescription="Muat Ulang"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_nav_refresh" />
 
                 <TextView
                     android:id="@+id/tvSessionPill"
                     android:layout_width="wrap_content"
-                    android:layout_height="26dp"
+                    android:layout_height="32dp"
                     android:ellipsize="end"
                     android:gravity="center"
                     android:maxLines="1"
-                    android:maxWidth="120dp"
-                    android:paddingHorizontal="8dp"
+                    android:maxWidth="105dp"
+                    android:paddingHorizontal="10dp"
                     android:text="Biru · #1"
                     android:textColor="#0A0B0D"
-                    android:textSize="10sp"
+                    android:textSize="10.5sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- 3. AUTO CLICKER / MACRO TOOLBAR (Obsidian Precision Bar) -->
+            <!-- 3. AUTO CLICKER / MACRO TOOLBAR (Collapsible, hidden by default for clean UI) -->
             <HorizontalScrollView
                 android:id="@+id/macroToolbar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="#121418"
-                android:paddingHorizontal="6dp"
-                android:paddingBottom="6dp"
+                android:paddingHorizontal="10dp"
+                android:paddingBottom="8dp"
                 android:scrollbars="none"
-                android:visibility="visible">
+                android:visibility="gone">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -353,6 +292,92 @@
                 android:layout_height="0dp"
                 android:layout_weight="1"
                 android:background="#FFFFFF" />
+
+            <!-- 6. MODERN BOTTOM NAVIGATION BAR (Arc / Brave Mobile Style) -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#1F2937" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="#0D1117"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="6dp">
+
+                <ImageView
+                    android:id="@+id/btnBack"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:contentDescription="Kembali"
+                    android:padding="9dp"
+                    android:src="@drawable/ic_nav_back" />
+
+                <ImageView
+                    android:id="@+id/btnForward"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:contentDescription="Maju"
+                    android:padding="9dp"
+                    android:src="@drawable/ic_nav_forward" />
+
+                <ImageView
+                    android:id="@+id/btnHome"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:contentDescription="Beranda"
+                    android:padding="9dp"
+                    android:src="@drawable/ic_nav_home" />
+
+                <LinearLayout
+                    android:id="@+id/btnAiAgent"
+                    android:layout_width="wrap_content"
+                    android:layout_height="34dp"
+                    android:layout_marginHorizontal="6dp"
+                    android:background="@drawable/bg_pill_input"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="14dp">
+
+                    <ImageView
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:layout_marginEnd="5dp"
+                        android:contentDescription="AI Agent"
+                        android:src="@drawable/ic_spark" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="AI"
+                        android:textColor="#F43F5E"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/btnToggleMacroBar"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:contentDescription="Macro Auto Clicker"
+                    android:padding="9dp"
+                    android:src="@drawable/ic_nav_macro" />
+
+                <ImageView
+                    android:id="@+id/btnSidebar"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:contentDescription="Workspace &amp; Sesi"
+                    android:padding="9dp"
+                    android:src="@drawable/ic_nav_sidebar" />
+            </LinearLayout>
         </LinearLayout>
 
         <!-- LEFT SIDEBAR DRAWER (#0A0B0D) -->

@@ -1565,6 +1565,91 @@ class MainActivity : AppCompatActivity() {
             .show()
     }
 
+    private fun formatAiMarkdown(raw: String): CharSequence {
+        val sb = android.text.SpannableStringBuilder()
+        val lines = raw.replace("\r\n", "\n").split("\n")
+        val boldRegex = Regex("\\*\\*(.+?)\\*\\*")
+        val codeRegex = Regex("`([^`]+)`")
+        val italicRegex = Regex("(?<!\\*)\\*(?!\\*)(.+?)(?<!\\*)\\*(?!\\*)")
+
+        lines.forEachIndexed { idx, origLine ->
+            var line = origLine
+            var isHeading = false
+            val trimmed = line.trimStart()
+            when {
+                trimmed.startsWith("### ") -> { line = trimmed.removePrefix("### "); isHeading = true }
+                trimmed.startsWith("## ") -> { line = trimmed.removePrefix("## "); isHeading = true }
+                trimmed.startsWith("# ") -> { line = trimmed.removePrefix("# "); isHeading = true }
+                trimmed.startsWith("- ") -> { line = "• " + trimmed.removePrefix("- ") }
+                trimmed.startsWith("* ") -> { line = "• " + trimmed.removePrefix("* ") }
+            }
+
+            val lineStart = sb.length
+            val parsed = android.text.SpannableStringBuilder(line)
+
+            // Apply **bold**
+            while (true) {
+                val m = boldRegex.find(parsed) ?: break
+                val inner = m.groupValues[1]
+                parsed.replace(m.range.first, m.range.last + 1, inner)
+                parsed.setSpan(
+                    android.text.style.StyleSpan(android.graphics.Typeface.BOLD),
+                    m.range.first,
+                    m.range.first + inner.length,
+                    android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
+            }
+            // Apply `inline code`
+            while (true) {
+                val m = codeRegex.find(parsed) ?: break
+                val inner = m.groupValues[1]
+                parsed.replace(m.range.first, m.range.last + 1, inner)
+                parsed.setSpan(
+                    android.text.style.TypefaceSpan("monospace"),
+                    m.range.first,
+                    m.range.first + inner.length,
+                    android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
+                parsed.setSpan(
+                    android.text.style.BackgroundColorSpan(android.graphics.Color.parseColor("#1E293B")),
+                    m.range.first,
+                    m.range.first + inner.length,
+                    android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
+            }
+            // Apply *italic*
+            while (true) {
+                val m = italicRegex.find(parsed) ?: break
+                val inner = m.groupValues[1]
+                parsed.replace(m.range.first, m.range.last + 1, inner)
+                parsed.setSpan(
+                    android.text.style.StyleSpan(android.graphics.Typeface.ITALIC),
+                    m.range.first,
+                    m.range.first + inner.length,
+                    android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
+            }
+
+            sb.append(parsed)
+            if (isHeading && sb.length > lineStart) {
+                sb.setSpan(
+                    android.text.style.StyleSpan(android.graphics.Typeface.BOLD),
+                    lineStart,
+                    sb.length,
+                    android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
+                sb.setSpan(
+                    android.text.style.RelativeSizeSpan(1.08f),
+                    lineStart,
+                    sb.length,
+                    android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
+            }
+            if (idx < lines.lastIndex) sb.append("\n")
+        }
+        return sb
+    }
+
     private fun showAiAgentDialog() {
         val d = resources.displayMetrics.density
         fun dp(v: Int) = (v * d).toInt()
@@ -1760,7 +1845,7 @@ class MainActivity : AppCompatActivity() {
                     scroll.post { scroll.fullScroll(View.FOCUS_DOWN) }
                 },
                 onComplete = { ans ->
-                    aiBubble.text = ans
+                    aiBubble.text = formatAiMarkdown(ans)
                     tvStatus.text = "Siap"
                     tvStatus.setTextColor(android.graphics.Color.parseColor("#10B981"))
                     btnSend.isEnabled = true
