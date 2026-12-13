@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_bg">#0A0B0D</color>
+    <color name="obsidian_bg">#0A0B0D</color>
+    <color name="obsidian_surface">#121418</color>
+    <color name="obsidian_elevated">#191C22</color>
+    <color name="obsidian_border">#252A34</color>
+    <color name="signal_emerald">#22C55E</color>
+    <color name="warm_amber">#E5954A</color>
+    <color name="text_primary">#F3F4F6</color>
+    <color name="text_secondary">#9CA3AF</color>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MultiSessionBrowser" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#FAB387</item>
+        <item name="colorOnPrimary">#1E1E2E</item>
+        <item name="android:statusBarColor">#181825</item>
+        <item name="android:navigationBarColor">#181825</item>
+    </style>
+</resources>

@@ -1,0 +1,462 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0A0B0D"
+    android:fitsSystemWindows="true">
+
+    <androidx.drawerlayout.widget.DrawerLayout
+        android:id="@+id/drawerLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#121418">
+
+        <!-- Main Browser Content -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <!-- 1. TOP TAB BAR (#0A0B0D) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="38dp"
+                android:background="#0A0B0D"
+                android:gravity="bottom"
+                android:orientation="horizontal"
+                android:paddingHorizontal="6dp"
+                android:paddingTop="4dp">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvTopTabs"
+                    android:layout_width="0dp"
+                    android:layout_height="32dp"
+                    android:layout_weight="1"
+                    android:clipToPadding="false" />
+
+                <TextView
+                    android:id="@+id/btnNewTab"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginStart="4dp"
+                    android:background="@drawable/bg_pill_input"
+                    android:gravity="center"
+                    android:text="+"
+                    android:textColor="#9CA3AF"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- 2. MAIN TOOLBAR (#121418) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:background="#121418"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="6dp">
+
+                <TextView
+                    android:id="@+id/btnSidebar"
+                    android:layout_width="28dp"
+                    android:layout_height="30dp"
+                    android:gravity="center"
+                    android:text="◫"
+                    android:textColor="#F3F4F6"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:id="@+id/btnBack"
+                    android:layout_width="26dp"
+                    android:layout_height="30dp"
+                    android:gravity="center"
+                    android:text="‹"
+                    android:textColor="#9CA3AF"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:id="@+id/btnForward"
+                    android:layout_width="26dp"
+                    android:layout_height="30dp"
+                    android:gravity="center"
+                    android:text="›"
+                    android:textColor="#9CA3AF"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:id="@+id/btnReload"
+                    android:layout_width="26dp"
+                    android:layout_height="30dp"
+                    android:gravity="center"
+                    android:text="↻"
+                    android:textColor="#9CA3AF"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:id="@+id/btnHome"
+                    android:layout_width="26dp"
+                    android:layout_height="30dp"
+                    android:gravity="center"
+                    android:text="⌂"
+                    android:textColor="#9CA3AF"
+                    android:textSize="15sp" />
+
+                <EditText
+                    android:id="@+id/etUrl"
+                    android:layout_width="0dp"
+                    android:layout_height="32dp"
+                    android:layout_marginHorizontal="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_pill_input"
+                    android:hint="Cari atau masukkan URL..."
+                    android:imeOptions="actionGo"
+                    android:inputType="textUri"
+                    android:maxLines="1"
+                    android:paddingHorizontal="10dp"
+                    android:singleLine="true"
+                    android:textColor="#F3F4F6"
+                    android:textColorHint="#6B7280"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/btnAiAgent"
+                    android:layout_width="wrap_content"
+                    android:layout_height="26dp"
+                    android:layout_marginEnd="3dp"
+                    android:background="@drawable/bg_pill_input"
+                    android:gravity="center"
+                    android:paddingHorizontal="7dp"
+                    android:text="AI"
+                    android:textColor="#F43F5E"
+                    android:textSize="9.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btnToggleMacroBar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="26dp"
+                    android:layout_marginEnd="3dp"
+                    android:background="@drawable/bg_pill_input"
+                    android:gravity="center"
+                    android:paddingHorizontal="7dp"
+                    android:text="MCR"
+                    android:textColor="#E5954A"
+                    android:textSize="9.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvSessionPill"
+                    android:layout_width="wrap_content"
+                    android:layout_height="26dp"
+                    android:ellipsize="end"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:maxWidth="120dp"
+                    android:paddingHorizontal="8dp"
+                    android:text="Biru · #1"
+                    android:textColor="#0A0B0D"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- 3. AUTO CLICKER / MACRO TOOLBAR (Obsidian Precision Bar) -->
+            <HorizontalScrollView
+                android:id="@+id/macroToolbar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#121418"
+                android:paddingHorizontal="6dp"
+                android:paddingBottom="6dp"
+                android:scrollbars="none"
+                android:visibility="visible">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="38dp"
+                    android:background="@drawable/bg_ac_container"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="8dp">
+
+                    <Spinner
+                        android:id="@+id/spMacroSelect"
+                        android:layout_width="110dp"
+                        android:layout_height="26dp"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/bg_pill_input" />
+
+                    <TextView
+                        android:id="@+id/btnRec"
+                        android:layout_width="wrap_content"
+                        android:layout_height="26dp"
+                        android:layout_marginEnd="4dp"
+                        android:gravity="center"
+                        android:paddingHorizontal="10dp"
+                        android:text="Rec"
+                        android:textColor="#FCA5A5"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnStop"
+                        android:layout_width="wrap_content"
+                        android:layout_height="26dp"
+                        android:layout_marginEnd="4dp"
+                        android:gravity="center"
+                        android:paddingHorizontal="10dp"
+                        android:text="Stop"
+                        android:textColor="#F3F4F6"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnSaveMacro"
+                        android:layout_width="wrap_content"
+                        android:layout_height="26dp"
+                        android:layout_marginEnd="4dp"
+                        android:gravity="center"
+                        android:paddingHorizontal="9dp"
+                        android:text="Save"
+                        android:textColor="#38BDF8"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnPlay"
+                        android:layout_width="wrap_content"
+                        android:layout_height="26dp"
+                        android:layout_marginEnd="4dp"
+                        android:gravity="center"
+                        android:paddingHorizontal="10dp"
+                        android:text="Play"
+                        android:textColor="#FFFFFF"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnDelMacro"
+                        android:layout_width="wrap_content"
+                        android:layout_height="26dp"
+                        android:layout_marginEnd="6dp"
+                        android:gravity="center"
+                        android:paddingHorizontal="8dp"
+                        android:text="Del"
+                        android:textColor="#FCA5A5"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Loop:"
+                        android:textColor="#9CA3AF"
+                        android:textSize="11sp" />
+
+                    <EditText
+                        android:id="@+id/etLoop"
+                        android:layout_width="34dp"
+                        android:layout_height="24dp"
+                        android:layout_marginHorizontal="4dp"
+                        android:background="@drawable/bg_pill_input"
+                        android:gravity="center"
+                        android:inputType="number"
+                        android:text="1"
+                        android:textColor="#F3F4F6"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Mulai:"
+                        android:textColor="#9CA3AF"
+                        android:textSize="11sp" />
+
+                    <EditText
+                        android:id="@+id/etStartStep"
+                        android:layout_width="34dp"
+                        android:layout_height="24dp"
+                        android:layout_marginHorizontal="4dp"
+                        android:background="@drawable/bg_pill_input"
+                        android:gravity="center"
+                        android:inputType="number"
+                        android:text="1"
+                        android:textColor="#F3F4F6"
+                        android:textSize="11sp" />
+
+                    <CheckBox
+                        android:id="@+id/cbResume"
+                        android:layout_width="wrap_content"
+                        android:layout_height="26dp"
+                        android:layout_marginEnd="4dp"
+                        android:checked="true"
+                        android:text="Resume"
+                        android:textColor="#9CA3AF"
+                        android:textSize="10sp" />
+
+                    <CheckBox
+                        android:id="@+id/cbMultiTab"
+                        android:layout_width="wrap_content"
+                        android:layout_height="26dp"
+                        android:layout_marginEnd="6dp"
+                        android:text="Multi-Tab"
+                        android:textColor="#E5954A"
+                        android:textSize="10sp" />
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <!-- Always-Visible Auto-Click Status Strip -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="26dp"
+                android:background="#0A0B0D"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="10dp">
+
+                <View
+                    android:id="@+id/viewMacroDot"
+                    android:layout_width="7dp"
+                    android:layout_height="7dp"
+                    android:layout_marginEnd="7dp" />
+
+                <TextView
+                    android:id="@+id/tvMacroStatus"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="Auto Clicker: Siap digunakan."
+                    android:textColor="#9CA3AF"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvLicenseTimer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="20dp"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_pill_input"
+                    android:gravity="center"
+                    android:paddingHorizontal="8dp"
+                    android:text="--s"
+                    android:textColor="#4ADE80"
+                    android:textSize="10.5sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- 5. WEBVIEW CONTAINER -->
+            <FrameLayout
+                android:id="@+id/webViewContainer"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:background="#FFFFFF" />
+        </LinearLayout>
+
+        <!-- LEFT SIDEBAR DRAWER (#0A0B0D) -->
+        <LinearLayout
+            android:layout_width="270dp"
+            android:layout_height="match_parent"
+            android:layout_gravity="start"
+            android:background="#0A0B0D"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/btnProfiles"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:background="@drawable/bg_adspower_btn"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="14dp"
+                android:text="Profil &amp; Fingerprint"
+                android:textColor="#E5954A"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvSidebarTree"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="10dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/btnAddWorkspace"
+                android:layout_width="match_parent"
+                android:layout_height="38dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_pill_input"
+                android:gravity="center"
+                android:text="+ Tambah Workspace"
+                android:textColor="#F3F4F6"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnBackupMenu"
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_pill_input"
+                android:gravity="center"
+                android:text="Backup / Import JSON"
+                android:textColor="#38BDF8"
+                android:textSize="11.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+    </androidx.drawerlayout.widget.DrawerLayout>
+
+    <!-- Intro Splash Overlay -->
+    <LinearLayout
+        android:id="@+id/splashOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#0A0B0D"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <ImageView
+            android:layout_width="84dp"
+            android:layout_height="84dp"
+            android:layout_marginBottom="18dp"
+            android:contentDescription="Cappibara Browser Logo"
+            android:src="@drawable/app_logo" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:letterSpacing="-0.02"
+            android:text="Cappibara Browser"
+            android:textColor="#F3F4F6"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:letterSpacing="0.08"
+            android:text="MULTI-SESSION ENGINE"
+            android:textColor="#E5954A"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:letterSpacing="0.04"
+            android:text="Created by Coulosial"
+            android:textColor="#9CA3AF"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+</FrameLayout>

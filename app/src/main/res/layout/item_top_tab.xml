@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/topTabRoot"
+    android:layout_width="wrap_content"
+    android:layout_height="30dp"
+    android:layout_marginEnd="3dp"
+    android:gravity="center_vertical"
+    android:minWidth="92dp"
+    android:maxWidth="160dp"
+    android:orientation="horizontal"
+    android:paddingStart="8dp"
+    android:paddingEnd="6dp">
+
+    <View
+        android:id="@+id/viewTopTabDot"
+        android:layout_width="7dp"
+        android:layout_height="7dp"
+        android:layout_marginEnd="6dp" />
+
+    <TextView
+        android:id="@+id/tvTopTabTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:text="New Tab"
+        android:textColor="#A6ADC8"
+        android:textSize="11sp" />
+
+    <TextView
+        android:id="@+id/btnCloseTopTab"
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:layout_marginStart="4dp"
+        android:gravity="center"
+        android:text="×"
+        android:textColor="#A6ADC8"
+        android:textSize="13sp" />
+</LinearLayout>

@@ -1,0 +1,14 @@
+# Cegah Roo Code membaca atau mengirim file sensitif & folder besar ke AI
+.env
+.env.*
+.dev.vars
+*.jks
+*.keystore
+*.key
+*.pem
+secrets/
+local.properties
+node_modules/
+build/
+.gradle/
+.git/
