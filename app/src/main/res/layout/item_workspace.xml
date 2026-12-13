@@ -14,12 +14,12 @@
         android:textColor="#6C7086"
         android:textSize="11sp" />
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="6dp"
-        android:text="📁"
-        android:textSize="12sp" />
+    <ImageView
+        android:layout_width="15dp"
+        android:layout_height="15dp"
+        android:layout_marginEnd="7dp"
+        android:contentDescription="Workspace"
+        android:src="@drawable/ic_folder" />
 
     <TextView
         android:id="@+id/tvWorkspaceName"

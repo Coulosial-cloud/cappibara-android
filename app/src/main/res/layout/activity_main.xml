@@ -345,11 +345,11 @@
                     android:paddingHorizontal="14dp">
 
                     <ImageView
-                        android:layout_width="15dp"
-                        android:layout_height="15dp"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
                         android:layout_marginEnd="5dp"
                         android:contentDescription="AI Agent"
-                        android:src="@drawable/ic_spark" />
+                        android:src="@drawable/ic_ai_sparkle" />
 
                     <TextView
                         android:layout_width="wrap_content"
