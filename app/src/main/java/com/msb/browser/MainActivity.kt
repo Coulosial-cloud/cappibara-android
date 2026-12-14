@@ -1568,25 +1568,41 @@ class MainActivity : AppCompatActivity() {
     private fun formatAiMarkdown(raw: String): CharSequence {
         val sb = android.text.SpannableStringBuilder()
         val lines = raw.replace("\r\n", "\n").split("\n")
+        val boldItalicRegex = Regex("\\*\\*\\*(.+?)\\*\\*\\*")
         val boldRegex = Regex("\\*\\*(.+?)\\*\\*")
         val codeRegex = Regex("`([^`]+)`")
-        val italicRegex = Regex("(?<!\\*)\\*(?!\\*)(.+?)(?<!\\*)\\*(?!\\*)")
+        val italicRegex = Regex("(?<!\\*)\\*(?!\\s)(.+?)(?<!\\s)\\*(?!\\*)")
 
         lines.forEachIndexed { idx, origLine ->
             var line = origLine
             var isHeading = false
+            val leadingSpaces = line.takeWhile { it == ' ' }
             val trimmed = line.trimStart()
             when {
+                trimmed.startsWith("#### ") -> { line = trimmed.removePrefix("#### "); isHeading = true }
                 trimmed.startsWith("### ") -> { line = trimmed.removePrefix("### "); isHeading = true }
                 trimmed.startsWith("## ") -> { line = trimmed.removePrefix("## "); isHeading = true }
                 trimmed.startsWith("# ") -> { line = trimmed.removePrefix("# "); isHeading = true }
-                trimmed.startsWith("- ") -> { line = "• " + trimmed.removePrefix("- ") }
-                trimmed.startsWith("* ") -> { line = "• " + trimmed.removePrefix("* ") }
+                trimmed.startsWith("- ") -> { line = leadingSpaces + "• " + trimmed.removePrefix("- ") }
+                trimmed.startsWith("* ") -> { line = leadingSpaces + "• " + trimmed.removePrefix("* ") }
+                trimmed.startsWith("+ ") -> { line = leadingSpaces + "• " + trimmed.removePrefix("+ ") }
             }
 
             val lineStart = sb.length
             val parsed = android.text.SpannableStringBuilder(line)
 
+            // Apply ***bold italic***
+            while (true) {
+                val m = boldItalicRegex.find(parsed) ?: break
+                val inner = m.groupValues[1]
+                parsed.replace(m.range.first, m.range.last + 1, inner)
+                parsed.setSpan(
+                    android.text.style.StyleSpan(android.graphics.Typeface.BOLD_ITALIC),
+                    m.range.first,
+                    m.range.first + inner.length,
+                    android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
+            }
             // Apply **bold**
             while (true) {
                 val m = boldRegex.find(parsed) ?: break
@@ -1628,6 +1644,12 @@ class MainActivity : AppCompatActivity() {
                     m.range.first + inner.length,
                     android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
                 )
+            }
+            // Clean any stray unmatched ** markers
+            while (true) {
+                val pos = parsed.indexOf("**")
+                if (pos < 0) break
+                parsed.delete(pos, pos + 2)
             }
 
             sb.append(parsed)
